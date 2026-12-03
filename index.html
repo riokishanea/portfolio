@@ -68,12 +68,13 @@ h1 { font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 25vw,
 .card h3 a { text-decoration: none; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .card:focus-within { border-color: var(--accent); }
+.card .live { position: relative; z-index: 1; margin-left: auto; font-weight: 600; font-size: .875rem; color: var(--accent); }
 section { padding: clamp(2rem, 6vw, 3.5rem) 0; }
 h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.025em; margin: 0; }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
-.filters button { font: inherit; font-size: .875rem; font-weight: 500; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters button, .tabs button { font: inherit; font-size: .875rem; font-weight: 500; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"], .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 3rem); align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 4vw, 2.5rem); margin-bottom: 1.25rem; }
 .feature h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 .75rem; }
@@ -88,6 +89,16 @@ h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-sp
 .page .l.s { width: 60%; }
 .sent { display: flex; height: 9px; border-radius: 5px; overflow: hidden; margin-top: 1rem; }
 .sent b { display: block; }
+.search { height: 14px; border-radius: 7px; border: 1px solid var(--line); margin-bottom: .8rem; }
+.posters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.posters i { aspect-ratio: 2 / 3; border-radius: 5px; background: var(--line); }
+.posters i:nth-child(odd) { background: var(--accent); opacity: .85; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.deck { display: grid; padding-bottom: 2.25rem; margin-bottom: 1.25rem; }
+.deck .feature { grid-area: 1 / 1; margin: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+.deck .feature[data-pos="front"] { z-index: 2; box-shadow: 0 22px 44px -22px rgba(0,0,0,.4); }
+.deck .feature[data-pos="back"] { z-index: 1; transform: translateY(1.7rem) scale(.95); }
+@media (prefers-reduced-motion: reduce) { .deck .feature { transition: none; } }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
 .card { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.25rem; transition: border-color .2s; }
@@ -141,12 +152,35 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="TypeScript" aria-pressed="false">TypeScript</button>
         <button type="button" data-f="Python" aria-pressed="false">Python</button>
-        <button type="button" data-f="JavaScript" aria-pressed="false">JavaScript</button>
         <button type="button" data-f="Java" aria-pressed="false">Java</button>
       </div>
     </div>
 
-    <article class="feature">
+    <div class="tabs" role="group" aria-label="Featured repositories">
+      <button type="button" data-t="f-movie" aria-pressed="true">movie-app-jsmastery</button>
+      <button type="button" data-t="f-skew" aria-pressed="false">skew-thenewsapp</button>
+    </div>
+    <div class="deck">
+    <article class="feature" id="f-movie" data-pos="front">
+      <div>
+        <h3>movie-app-jsmastery</h3>
+        <p>MovieFlix, a movie discovery app built with React, Vite and Tailwind CSS. Search for movies, see trending titles and track the most searched terms.</p>
+        <ul class="chips tech" aria-label="Stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+        <div class="links">
+          <a href="https://movie-app-jsmastery.vercel.app" target="_blank" rel="noopener">Live view</a>
+          <a href="https://github.com/riokishanea/movie-app-jsmastery" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </div>
+      <div class="browser" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="page">
+          <div class="search"></div>
+          <div class="posters"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature" id="f-skew" data-pos="back" inert>
       <div>
         <h3>skew-thenewsapp</h3>
         <p>An AI-powered news analysis site that helps readers understand coverage, sentiment and political framing. Built with Next.js, TypeScript and Tailwind CSS; so far a homepage prototype with a design system.</p>
@@ -164,6 +198,7 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
         </div>
       </div>
     </article>
+    </div>
 
     <div class="grid">
       <article class="card" data-lang="TypeScript">
@@ -185,11 +220,6 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
         <h3><a href="https://github.com/riokishanea/java-miniproject" target="_blank" rel="noopener">java-miniproject</a></h3>
         <p>Student Skill Passport, a Java Swing desktop app where students keep a profile of their skills and projects and faculty can view it. Data is stored in MySQL.</p>
         <div class="meta"><span class="dot" style="--c:#b07219"></span>Java</div>
-      </article>
-      <article class="card" data-lang="JavaScript">
-        <h3><a href="https://github.com/riokishanea/movie-app-jsmastery" target="_blank" rel="noopener">movie-app-jsmastery</a></h3>
-        <p>A movie discovery app in JavaScript that helps you find movies you will enjoy without the hassle.</p>
-        <div class="meta"><span class="dot" style="--c:#f1e05a"></span>JavaScript</div>
       </article>
       <article class="card" data-lang="TypeScript">
         <h3><a href="https://github.com/riokishanea/next-official" target="_blank" rel="noopener">next-official</a></h3>
@@ -260,6 +290,17 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
     b.addEventListener("click", function () {
       btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       cards.forEach(function (c) { c.hidden = b.dataset.f !== "all" && c.dataset.lang !== b.dataset.f; });
+    });
+  });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = x === t, el = document.getElementById(x.dataset.t);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+        el.setAttribute("data-pos", on ? "front" : "back");
+        if (on) { el.removeAttribute("inert"); } else { el.setAttribute("inert", ""); }
+      });
     });
   });
   var root = document.documentElement;
