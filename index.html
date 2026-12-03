@@ -5,167 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rio – Web developer</title>
 <meta name="description" content="Rio is a web developer and computer science student in Kerala, building with Next.js, TypeScript and Tailwind CSS.">
+<meta name="theme-color" content="#1b2780">
+<meta property="og:title" content="Rio – Web developer">
+<meta property="og:description" content="Web developer and computer science student building with Next.js, TypeScript and Tailwind CSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #eef3f3; --card: #ffffff; --ink: #0d1f26; --muted: #52646d; --line: #d2dcdf;
-  --accent: #0a6c74; --on-accent: #ffffff; --dot: rgba(13,31,38,.14);
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  box-sizing: border-box; color-scheme: light;
-  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d181e; --card: #15252d; --ink: #e8f0f2; --muted: #92a6af; --line: #28393f;
-    --accent: #5cc8cf; --on-accent: #0d181e; --dot: rgba(232,240,242,.14); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d181e; --card: #15252d; --ink: #e8f0f2; --muted: #92a6af; --line: #28393f;
-  --accent: #5cc8cf; --on-accent: #0d181e; --dot: rgba(232,240,242,.14); color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration-color: var(--line); text-underline-offset: .25em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
-p { margin: 0 0 1rem; }
-ul { list-style: none; margin: 0; padding: 0; }
+:root{--bg:#f4f7fc;--paper:#fff;--ink:#111a3a;--muted:#52607c;--edge:#e0e6f3;--shadow:0 1px 2px rgba(18,18,40,.06),0 14px 30px -16px rgba(18,18,40,.28);--shadow-lg:0 2px 4px rgba(18,18,40,.06),0 24px 40px -16px rgba(18,18,40,.32);--blue:#3552df;--aqua:#4fd1c0;--link:#3552df;--focus:#3552df;--g1:#1b2780;--g2:#3552df;--g3:#2a86d6;--t-ts:#e1e8ff;--t-py:#d9f4ee;--t-java:#ffe6d6;--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1226;--paper:#141c36;--ink:#eaf0ff;--muted:#9fb0d0;--edge:#25305a;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -16px rgba(0,0,0,.7);--shadow-lg:0 24px 40px -16px rgba(0,0,0,.8);--blue:#3a52e8;--aqua:#5fd6c8;--link:#8fb0ff;--focus:#7fe3d6;--g1:#10174d;--g2:#2a3fc2;--g3:#1f6ab0;--t-ts:#1c2a5e;--t-py:#16403c;--t-java:#41291d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1226;--paper:#141c36;--ink:#eaf0ff;--muted:#9fb0d0;--edge:#25305a;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -16px rgba(0,0,0,.7);--shadow-lg:0 24px 40px -16px rgba(0,0,0,.8);--blue:#3a52e8;--aqua:#5fd6c8;--link:#8fb0ff;--focus:#7fe3d6;--g1:#10174d;--g2:#2a3fc2;--g3:#1f6ab0;--t-ts:#1c2a5e;--t-py:#16403c;--t-java:#41291d;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:2px;text-decoration-color:var(--aqua)}
+a:hover{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.hero a:focus-visible,.hero button:focus-visible{outline-color:#fff}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+p{margin:0 0 1rem}ul,dl,dd{list-style:none;margin:0;padding:0}
+.strip{background:var(--aqua);color:#0f1838;text-align:center;font-size:.875rem;font-weight:600;padding:.55rem 1rem}
 
-.strip { background: var(--accent); color: var(--on-accent); text-align: center; font-size: .875rem; font-weight: 500; padding: .55rem 1rem; }
+.hero{background:radial-gradient(60% 70% at 88% 6%,rgba(127,227,214,.32),transparent 62%),linear-gradient(135deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);color:#fff;padding-bottom:clamp(3rem,8vw,5.5rem)}
+.nav{display:flex;align-items:center;gap:1.5rem;height:4rem;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none}.nav a:hover{color:var(--aqua)}
+.nav .theme{margin-left:auto;font:inherit;font-size:.85rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.nav .theme:hover{background:#fff;color:#0f1838}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(2.5rem,6vw,4.5rem);align-items:center;padding-top:clamp(1.5rem,5vw,3.5rem)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(7rem,24vw,15rem);line-height:.8;letter-spacing:-.065em;margin:0 0 1.25rem -.05em}
+.lede{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.2;letter-spacing:-.02em;max-width:27rem;margin:0 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:1rem}
+.btn{display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;color:#0f1838;background:#fff;border:0;box-shadow:0 6px 16px -8px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:#fff}
+.btn:not(.primary){background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.btn:hover{color:#0f1838;transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+.btn:not(.primary):hover{color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px #fff}
+.facts{background:var(--paper);color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -24px rgba(5,10,80,.6);padding:.35rem 1.6rem}
+.facts div{padding:1rem 0;border-top:1px solid var(--edge)}.facts div:first-child{border-top:0}
+.facts dt{font-size:.85rem;color:var(--muted);font-weight:500}
+.facts dd{font-weight:700;line-height:1.4}
+h1,.lede,.actions{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.lede{animation-delay:.15s}.actions{animation-delay:.3s}
+.facts{animation:rise .8s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 
-.hero { position: relative; padding: clamp(3rem, 10vw, 6.5rem) 0 clamp(2.5rem, 7vw, 4rem); }
-.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); pointer-events: none; }
-.hero .wrap { position: relative; }
-h1 { font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 25vw, 12.5rem); line-height: .85; letter-spacing: -.055em; margin: 0 0 .1em -.04em; animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
-.wave { display: block; width: clamp(9rem, 28vw, 15rem); height: auto; margin-bottom: 1.75rem; overflow: visible; }
-.wave path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1.2s .5s ease-out both; }
-@keyframes rise { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { h1, .wave path, .hero .lede, .hero .status, .hero .chips, .hero .actions { animation: none; } html { scroll-behavior: auto; } }
-.lede { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 4.2vw, 2rem); line-height: 1.22; letter-spacing: -.02em; max-width: 30rem; margin: 0 0 .9rem; }
-.status { color: var(--muted); max-width: 32rem; margin-bottom: 1.5rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
-.chips li { padding: .3rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .875rem; font-weight: 500; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.btn { display: inline-block; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); transition: background .2s, color .2s, border-color .2s; }
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.band{background:var(--paper);color:var(--muted);border-bottom:1px solid var(--edge);overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;animation:slide 28s linear infinite;font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-.01em;padding:.8rem 0}
+.track span{display:inline-flex;align-items:center;gap:2rem;padding-right:2rem}
+.track i{width:.5rem;height:.5rem;border-radius:50%;background:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.nav { display: flex; align-items: center; gap: 1.5rem; margin-bottom: clamp(2.5rem, 8vw, 4.5rem); font-size: .95rem; font-weight: 500; }
-.nav a { text-decoration: none; }
-.nav .theme { margin-left: auto; font: inherit; font-size: .85rem; font-weight: 500; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.nav .theme:hover { border-color: var(--accent); }
-.hero .lede, .hero .status, .hero .chips, .hero .actions { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-.hero .lede { animation-delay: .2s; } .hero .status { animation-delay: .3s; } .hero .chips { animation-delay: .4s; } .hero .actions { animation-delay: .5s; }
-.chips.tech { margin: 1rem 0 0; }
-.card { position: relative; }
-.card h3 a { text-decoration: none; }
-.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-.card:focus-within { border-color: var(--accent); }
-.card .live { position: relative; z-index: 1; margin-left: auto; font-weight: 600; font-size: .875rem; color: var(--accent); }
-section { padding: clamp(2rem, 6vw, 3.5rem) 0; }
-h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.025em; margin: 0; }
-.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.filters { display: flex; flex-wrap: wrap; gap: .4rem; }
-.filters button, .tabs button { font: inherit; font-size: .875rem; font-weight: 500; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.filters button[aria-pressed="true"], .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+section{padding:clamp(2.5rem,7vw,4.5rem) 0}
+h2{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.04em;line-height:1.05;margin:0;text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:.09em;text-underline-offset:.14em}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-bottom:2rem}
+.count{color:var(--muted);font-weight:500;margin:.5rem 0 0}
+.filters,.tabs{display:flex;flex-wrap:wrap;gap:.5rem}.tabs{margin-bottom:1.25rem}
+.filters button,.tabs button{font:inherit;font-size:.9rem;font-weight:600;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"],.tabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 3rem); align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 4vw, 2.5rem); margin-bottom: 1.25rem; }
-.feature h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 .75rem; }
-.feature p { color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 600; margin-top: 1.25rem; }
-.browser { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
-.bar { display: flex; gap: 5px; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
-.bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.page { padding: 1.1rem; }
-.page .h { height: 13px; width: 72%; border-radius: 6px; background: var(--ink); margin-bottom: .75rem; }
-.page .l { height: 7px; border-radius: 4px; background: var(--line); margin: .45rem 0; }
-.page .l.s { width: 60%; }
-.sent { display: flex; height: 9px; border-radius: 5px; overflow: hidden; margin-top: 1rem; }
-.sent b { display: block; }
-.search { height: 14px; border-radius: 7px; border: 1px solid var(--line); margin-bottom: .8rem; }
-.posters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.posters i { aspect-ratio: 2 / 3; border-radius: 5px; background: var(--line); }
-.posters i:nth-child(odd) { background: var(--accent); opacity: .85; }
-.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-.deck { display: grid; padding-bottom: 2.25rem; margin-bottom: 1.25rem; }
-.deck .feature { grid-area: 1 / 1; margin: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
-.deck .feature[data-pos="front"] { z-index: 2; box-shadow: 0 22px 44px -22px rgba(0,0,0,.4); }
-.deck .feature[data-pos="back"] { z-index: 1; transform: translateY(1.7rem) scale(.95); }
-@media (prefers-reduced-motion: reduce) { .deck .feature { transition: none; } }
+.deck{display:grid;padding-bottom:2.25rem;margin-bottom:2rem}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,5vw,3rem);align-items:center;border:1px solid var(--edge);border-radius:24px;padding:clamp(1.25rem,4vw,2.5rem);box-shadow:var(--shadow)}
+.deck .feature{grid-area:1/1;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .4s}
+.feature[data-pos="front"]{z-index:2;background:var(--paper);box-shadow:var(--shadow-lg)}
+.feature[data-pos="back"]{z-index:1;background:var(--t-ts);transform:translateY(1.6rem) scale(.95)}
+.feature h3{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 .75rem}
+.feature p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.chips li{padding:.25rem .8rem;border:1px solid var(--edge);border-radius:999px;font-size:.85rem;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:1.5rem;font-weight:700;margin-top:1.25rem}
+.browser{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--bg)}
+.bar{display:flex;gap:5px;padding:.55rem .75rem;border-bottom:1px solid var(--edge)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--edge)}
+.page{padding:1.1rem}
+.page .h{height:14px;width:72%;border-radius:7px;background:var(--ink);margin-bottom:.75rem}
+.page .l{height:8px;border-radius:4px;background:var(--edge);margin:.45rem 0}.page .l.s{width:60%}
+.sent{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:1rem}.sent b{display:block}
+.search{height:16px;border-radius:8px;border:1px solid var(--edge);margin-bottom:.8rem}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.posters i{aspect-ratio:2/3;border-radius:6px;background:var(--edge)}.posters i:nth-child(3n+1){background:var(--blue)}.posters i:nth-child(3n+2){background:var(--aqua)}
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
-.card { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.25rem; transition: border-color .2s; }
-.card:hover { border-color: var(--accent); }
-.card[hidden] { display: none; }
-.card h3 { margin: 0; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
-.card p { margin: 0; color: var(--muted); font-size: .95rem; }
-.meta { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: .5rem; font-size: .85rem; color: var(--muted); }
-.dot { width: .65rem; height: .65rem; border-radius: 50%; background: var(--c); }
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.5rem}
+.card{--tint:var(--paper);position:relative;display:flex;flex-direction:column;gap:.5rem;background:var(--tint);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem 1.3rem;transition:transform .2s,box-shadow .2s}
+.card[data-lang="TypeScript"]{--tint:var(--t-ts)}.card[data-lang="Python"]{--tint:var(--t-py)}.card[data-lang="Java"]{--tint:var(--t-java)}
+.card:hover,.card:focus-within{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card[hidden]{display:none}
+.card h3{margin:0;font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}
+.card h3 a{text-decoration:none}.card h3 a:hover{color:inherit}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.meta{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem;font-size:.85rem;font-weight:600}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
 
-.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 4rem); }
-.split p { color: var(--muted); max-width: 34rem; }
-.split h2 { margin-bottom: 1rem; }
-.contact li { border-top: 1px solid var(--line); }
-.contact li:last-child { border-bottom: 1px solid var(--line); }
-.contact a { display: block; padding: .85rem 0; font-weight: 600; text-decoration: none; }
-footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
-
-@media (max-width: 44rem) { .feature, .split { grid-template-columns: 1fr; } }
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,4rem)}
+.split h2{margin-bottom:1.25rem}.split p{color:var(--muted);max-width:34rem}
+.mail{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,3.2vw,1.6rem);letter-spacing:-.02em;margin-bottom:1.25rem;overflow-wrap:anywhere}
+.contact{display:flex;gap:.75rem;flex-wrap:wrap}
+.contact a{display:inline-block;padding:.6rem 1.3rem;border:1px solid var(--edge);border-radius:999px;background:var(--paper);box-shadow:var(--shadow);font-weight:600;text-decoration:none}
+::selection{background:var(--aqua);color:#0f1838}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}
+.services li{background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);padding:1.5rem}
+.services li::before{content:"";display:block;width:2.25rem;height:.3rem;border-radius:3px;background:var(--aqua);margin-bottom:1rem}
+.services h3{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.025em;margin:0 0 .5rem}
+.services p{margin:0;color:var(--muted)}
+.alt{background:var(--paper);border-top:1px solid var(--edge)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+footer{border-top:1px solid var(--edge);padding:1.75rem 0 3rem;color:var(--muted);font-size:.875rem}
+@media(max-width:46rem){.hero-grid,.feature,.split{grid-template-columns:1fr}.nav{gap:1rem}}
 </style>
 </head>
 <body>
 <div class="strip" role="note"><strong>Under development.</strong> This site is a template for now. The full portfolio is still being built.</div>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="Page sections">
       <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
       <button type="button" class="theme" id="theme" aria-label="Switch between light and dark theme">Theme</button>
     </nav>
-    <h1>Rio</h1>
-    <svg class="wave" viewBox="0 0 204 14" aria-hidden="true"><path pathLength="1" d="M3 7 Q 15 -1 27 7 T 51 7 T 75 7 T 99 7 T 123 7 T 147 7 T 171 7 T 195 7"/></svg>
-    <p class="lede">I build fast, carefully designed websites for people and small businesses.</p>
-    <p class="status">Web developer and second-year computer science student in Kerala, India.</p>
-    <ul class="chips" aria-label="Skills">
-      <li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Figma to code</li>
-    </ul>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/riokishanea" target="_blank" rel="noopener">See my GitHub</a>
-      <a class="btn" href="mailto:workflow.riokishan@gmail.com">Email me</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Rio</h1>
+        <p class="lede">I build fast, carefully designed websites for people and small businesses.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/riokishanea" target="_blank" rel="noopener">See my GitHub</a>
+          <a class="btn" href="mailto:workflow.riokishan@gmail.com">Email me</a>
+        </div>
+      </div>
+      <aside aria-label="Quick facts"><dl class="facts">
+        <div><dt>Based in</dt><dd>Kerala, India</dd></div>
+        <div><dt>Studying</dt><dd>B.Tech Computer Science and Engineering, second year, MES College of Engineering</dd></div>
+        <div><dt>Works with</dt><dd>Next.js, TypeScript, Tailwind CSS, Figma to code</dd></div>
+        <div><dt>Aiming for</dt><dd>Open source and Google Summer of Code</dd></div>
+      </dl></aside>
     </div>
   </div>
 </header>
 
-<main>
-<section aria-labelledby="work">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="work">GitHub repositories</h2>
-      <div class="filters" role="group" aria-label="Filter by language">
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="TypeScript" aria-pressed="false">TypeScript</button>
-        <button type="button" data-f="Python" aria-pressed="false">Python</button>
-        <button type="button" data-f="Java" aria-pressed="false">Java</button>
-      </div>
-    </div>
+<div class="band" aria-hidden="true"><div class="track">
+  <span>Next.js<i></i>TypeScript<i></i>Tailwind CSS<i></i>Figma to code<i></i>React<i></i>Python<i></i></span>
+  <span>Next.js<i></i>TypeScript<i></i>Tailwind CSS<i></i>Figma to code<i></i>React<i></i>Python<i></i></span>
+</div></div>
 
-    <div class="tabs" role="group" aria-label="Featured repositories">
-      <button type="button" data-t="f-movie" aria-pressed="true">movie-app-jsmastery</button>
-      <button type="button" data-t="f-skew" aria-pressed="false">skew-thenewsapp</button>
+<main>
+<section aria-labelledby="work"><div class="wrap">
+  <div class="head">
+    <div><h2 id="work">GitHub projects</h2><p class="count">13 repositories, two featured</p></div>
+    <div class="filters" role="group" aria-label="Filter by language">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="TypeScript" aria-pressed="false">TypeScript</button>
+      <button type="button" data-f="Python" aria-pressed="false">Python</button>
+      <button type="button" data-f="Java" aria-pressed="false">Java</button>
     </div>
-    <div class="deck">
+  </div>
+
+  <div class="tabs" role="group" aria-label="Featured repositories">
+    <button type="button" data-t="f-movie" aria-pressed="true">movie-app-jsmastery</button>
+    <button type="button" data-t="f-skew" aria-pressed="false">skew-thenewsapp</button>
+  </div>
+  <div class="deck">
     <article class="feature" id="f-movie" data-pos="front">
       <div>
         <h3>movie-app-jsmastery</h3>
         <p>MovieFlix, a movie discovery app built with React, Vite and Tailwind CSS. Search for movies, see trending titles and track the most searched terms.</p>
-        <ul class="chips tech" aria-label="Stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+        <ul class="chips" aria-label="Stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
         <div class="links">
           <a href="https://movie-app-jsmastery.vercel.app" target="_blank" rel="noopener">Live view</a>
           <a href="https://github.com/riokishanea/movie-app-jsmastery" target="_blank" rel="noopener">Source code</a>
@@ -173,18 +176,14 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
       </div>
       <div class="browser" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i></div>
-        <div class="page">
-          <div class="search"></div>
-          <div class="posters"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+        <div class="page"><div class="search"></div><div class="posters"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
     </article>
-
     <article class="feature" id="f-skew" data-pos="back" inert>
       <div>
         <h3>skew-thenewsapp</h3>
-        <p>An AI-powered news analysis site that helps readers understand coverage, sentiment and political framing. Built with Next.js, TypeScript and Tailwind CSS; so far a homepage prototype with a design system.</p>
-        <ul class="chips tech" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+        <p>An AI-powered news analysis site that helps readers understand coverage, sentiment and political framing. So far a homepage prototype with a design system.</p>
+        <ul class="chips" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
         <div class="links">
           <a href="https://skew-thenewsapp-ndln.vercel.app" target="_blank" rel="noopener">Live site</a>
           <a href="https://github.com/riokishanea/skew-thenewsapp" target="_blank" rel="noopener">Source code</a>
@@ -192,98 +191,64 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
       </div>
       <div class="browser" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i></div>
-        <div class="page">
-          <div class="h"></div><div class="l"></div><div class="l"></div><div class="l s"></div>
-          <div class="sent"><b style="width:45%;background:var(--accent)"></b><b style="width:30%;background:#e0b341"></b><b style="width:25%;background:#d9623f"></b></div>
-        </div>
+        <div class="page"><div class="h"></div><div class="l"></div><div class="l"></div><div class="l s"></div>
+          <div class="sent"><b style="width:45%;background:var(--blue)"></b><b style="width:30%;background:var(--aqua)"></b><b style="width:25%;background:#f2987f"></b></div></div>
       </div>
     </article>
-    </div>
-
-    <div class="grid">
-      <article class="card" data-lang="TypeScript">
-        <h3><a href="https://github.com/riokishanea/academia" target="_blank" rel="noopener">academia</a></h3>
-        <p>A Smart India Hackathon solution for the Academia problem statement, written in TypeScript.</p>
-        <div class="meta"><span class="dot" style="--c:#3178c6"></span>TypeScript</div>
-      </article>
-      <article class="card" data-lang="TypeScript">
-        <h3><a href="https://github.com/riokishanea/demo-app" target="_blank" rel="noopener">demo-app</a></h3>
-        <p>A Next.js demo app made to show the Smart India Hackathon solution.</p>
-        <div class="meta"><span class="dot" style="--c:#3178c6"></span>TypeScript</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/mlh-app" target="_blank" rel="noopener">mlh-app</a></h3>
-        <p>CivicSense AI, a civic issue reporting app. Citizens submit complaints and track progress, workers upload repair evidence, and admins route and review issues.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python</div>
-      </article>
-      <article class="card" data-lang="Java">
-        <h3><a href="https://github.com/riokishanea/java-miniproject" target="_blank" rel="noopener">java-miniproject</a></h3>
-        <p>Student Skill Passport, a Java Swing desktop app where students keep a profile of their skills and projects and faculty can view it. Data is stored in MySQL.</p>
-        <div class="meta"><span class="dot" style="--c:#b07219"></span>Java</div>
-      </article>
-      <article class="card" data-lang="TypeScript">
-        <h3><a href="https://github.com/riokishanea/next-official" target="_blank" rel="noopener">next-official</a></h3>
-        <p>Practice project following the official Next.js tutorial, written in TypeScript.</p>
-        <div class="meta"><span class="dot" style="--c:#3178c6"></span>TypeScript</div>
-      </article>
-      <article class="card" data-lang="TypeScript">
-        <h3><a href="https://github.com/riokishanea/nextjs-course-restart" target="_blank" rel="noopener">nextjs-course-restart</a></h3>
-        <p>A fresh Next.js starter project, set up to work through a Next.js course again.</p>
-        <div class="meta"><span class="dot" style="--c:#3178c6"></span>TypeScript</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/password-manager-cli" target="_blank" rel="noopener">password-manager-cli</a></h3>
-        <p>A basic command line password manager built in Python.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/quiz-cli" target="_blank" rel="noopener">quiz-cli</a></h3>
-        <p>A simple command line quiz in Python that keeps track of your score.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/number-guessing-game-cli" target="_blank" rel="noopener">number-guessing-game-cli</a></h3>
-        <p>A beginner-friendly number guessing game that runs in the terminal, written in Python.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/python-pratice" target="_blank" rel="noopener">python-pratice</a></h3>
-        <p>A collection of Python projects and practice exercises from Coursera, covering hands-on coding and algorithms.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python</div>
-      </article>
-      <article class="card" data-lang="Python">
-        <h3><a href="https://github.com/riokishanea/zulip" target="_blank" rel="noopener">zulip</a></h3>
-        <p>Fork of Zulip, the open-source team chat server and web app that helps teams stay productive and focused.</p>
-        <div class="meta"><span class="dot" style="--c:#3572a5"></span>Python, fork</div>
-      </article>
-    </div>
   </div>
-</section>
 
-<section aria-labelledby="about">
-  <div class="wrap split">
-    <div>
-      <h2 id="about">About</h2>
-      <p>I study B.Tech Computer Science and Engineering at MES College of Engineering, Kuttippuram, and take on freelance web projects alongside my classes. I enjoy turning a Figma design into clean, responsive code.</p>
-      <p>Next, I want to contribute to open source and take part in Google Summer of Code.</p>
-    </div>
-    <div>
-      <h2 id="contact">Contact</h2>
-      <p>Have a project in mind or want to collaborate? Send me an email.</p>
-      <ul class="contact">
-        <li><a href="mailto:workflow.riokishan@gmail.com">Email</a></li>
-        <li><a href="https://github.com/riokishanea" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/linkriokishanea" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section aria-labelledby="services"><div class="wrap">
+  <div class="head"><h2 id="services">What I can build for you</h2></div>
+  <ul class="services">
+    <li><h3>Business websites</h3><p>Fast, responsive sites for small businesses, built with Next.js and Tailwind CSS.</p></li>
+    <li><h3>Figma to code</h3><p>Your design turned into clean, responsive pages that match the mockup.</p></li>
+    <li><h3>Web apps</h3><p>TypeScript web apps built with Next.js, like the Skew news analysis site.</p></li>
+  </ul>
+</div></section>
+
+<section class="alt" aria-labelledby="about"><div class="wrap split">
+  <div>
+    <h2 id="about">About</h2>
+    <p>I study B.Tech Computer Science and Engineering at MES College of Engineering, Kuttippuram, and take on freelance web projects alongside my classes. I enjoy turning a Figma design into clean, responsive code.</p>
+    <p>Next, I want to contribute to open source and take part in Google Summer of Code.</p>
   </div>
-</section>
+  <div>
+    <h2 id="contact">Contact</h2>
+    <p>Have a project in mind or want to collaborate? Send me an email.</p>
+    <a class="mail" href="mailto:workflow.riokishan@gmail.com">workflow.riokishan@gmail.com</a>
+    <ul class="contact">
+      <li><a href="https://github.com/riokishanea" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/linkriokishanea" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Rio. Template site, still in development.</div></footer>
+<footer><div class="wrap foot"><span>© 2026 Rio. Template site, still in development.</span><a href="#top">Back to top</a></div></footer>
 
 <script>
 (function () {
+  var R = [
+    ["academia","TypeScript","A Smart India Hackathon solution for the Academia problem statement, written in TypeScript."],
+    ["demo-app","TypeScript","A Next.js demo app made to show the Smart India Hackathon solution."],
+    ["mlh-app","Python","CivicSense AI, a civic issue reporting app. Citizens submit complaints and track progress, workers upload repair evidence, and admins route and review issues."],
+    ["java-miniproject","Java","Student Skill Passport, a Java Swing desktop app where students keep a profile of their skills and projects and faculty can view it. Data is stored in MySQL."],
+    ["next-official","TypeScript","Practice project following the official Next.js tutorial, written in TypeScript."],
+    ["nextjs-course-restart","TypeScript","A fresh Next.js starter project, set up to work through a Next.js course again."],
+    ["password-manager-cli","Python","A basic command line password manager built in Python."],
+    ["quiz-cli","Python","A simple command line quiz in Python that keeps track of your score."],
+    ["number-guessing-game-cli","Python","A beginner-friendly number guessing game that runs in the terminal, written in Python."],
+    ["python-pratice","Python","A collection of Python projects and practice exercises from Coursera, covering hands-on coding and algorithms."],
+    ["zulip","Python","Fork of Zulip, the open-source team chat server and web app that helps teams stay productive and focused.",1]
+  ];
+  var C = { TypeScript: "#3178c6", Python: "#3572a5", Java: "#b07219" };
+  document.getElementById("grid").innerHTML = R.map(function (r) {
+    return '<article class="card" data-lang="' + r[1] + '"><h3><a href="https://github.com/riokishanea/' + r[0] + '" target="_blank" rel="noopener">' + r[0] + '</a></h3><p>' + r[2] + '</p><div class="meta"><span class="dot" style="--c:' + C[r[1]] + '"></span>' + r[1] + (r[3] ? ", fork" : "") + "</div></article>";
+  }).join("");
+
   var btns = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   btns.forEach(function (b) {
@@ -292,6 +257,7 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
       cards.forEach(function (c) { c.hidden = b.dataset.f !== "all" && c.dataset.lang !== b.dataset.f; });
     });
   });
+
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
@@ -303,6 +269,7 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
       });
     });
   });
+
   var root = document.documentElement;
   document.getElementById("theme").addEventListener("click", function () {
     var cur = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
