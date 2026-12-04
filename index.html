@@ -121,11 +121,40 @@ h2{display:inline-block;font-family:var(--display);font-weight:800;font-size:cla
 .menu a{padding:.45rem .85rem;border-radius:999px;text-decoration:none;color:inherit;opacity:.78;transition:opacity .2s,background .2s}
 .menu a:hover,.menu a.on{opacity:1;color:inherit;background:rgba(255,255,255,.14)}
 .topbar.solid .menu a:hover,.topbar.solid .menu a.on{background:var(--edge)}
-.topbar .theme{font:inherit;font-size:.85rem;font-weight:600;padding:.4rem .95rem;margin-left:.75rem;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.topbar .theme:hover{background:#fff;color:#0f1838;border-color:#fff}
-.topbar.solid .theme:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.topbar .theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:14px;background:transparent;color:inherit;cursor:pointer;transition:background .2s}
+.topbar .theme{margin-left:.25rem}
+.topbar .theme:hover,.burger:hover{background:rgba(255,255,255,.16)}
+.topbar.solid .theme:hover,.topbar.solid .burger:hover,.topbar.menu-open .theme:hover,.topbar.menu-open .burger:hover{background:var(--edge)}
+.burger{display:none;position:relative;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-left:.25rem;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;transition:background .2s}
+.topbar.solid .burger,.topbar.menu-open .burger{background:var(--edge)}
+.mi{position:relative;width:22px;height:16px}
+.mi i{position:absolute;left:0;height:2px;border-radius:2px;background:currentColor;transition:transform .4s cubic-bezier(.2,.7,.2,1),width .3s}
+.mi i:nth-child(1){top:3px;width:22px}
+.mi i:nth-child(2){top:11px;width:14px}
+.mi b{position:absolute;left:17px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--aqua);transition:transform .3s,opacity .2s}
+.topbar.menu-open .mi i{width:22px}
+.topbar.menu-open .mi i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.topbar.menu-open .mi i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.topbar.menu-open .mi b{opacity:0;transform:scale(0)}
+.theme svg{width:1.6rem;height:1.6rem;overflow:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.theme:hover svg{transform:rotate(-14deg) scale(1.06)}
+.theme .rays{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.theme .cut{transform:translate(12px,-12px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.theme .stars{opacity:0;transform:scale(.2) rotate(-40deg);transform-origin:12px 12px;transition:transform .5s .1s cubic-bezier(.2,.7,.2,1),opacity .3s .1s}
+.theme[data-dark="true"] .rays{transform:rotate(90deg) scale(.2);opacity:0}
+.theme[data-dark="true"] .cut{transform:none}
+.theme[data-dark="true"] .stars{opacity:1;transform:none}
 .hero{padding-top:4rem}
-@media(max-width:46rem){.bar2{min-height:0;padding-top:.6rem}.menu{order:3;width:100%;margin:0;overflow-x:auto}.topbar .theme{margin-left:auto}.hero{padding-top:6rem}}
+@media(max-width:46rem){
+.bar2{flex-wrap:nowrap;min-height:3.75rem}
+.burger{display:flex}
+.topbar .theme{margin-left:auto}
+.topbar.menu-open{background:var(--paper);border-bottom-color:var(--edge);color:var(--ink)}
+.menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:.15rem;padding:.5rem 1.25rem 1.25rem;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--edge);box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(-.5rem);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.topbar.menu-open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.menu a{padding:.85rem .75rem;border-radius:12px;font-size:1.1rem;opacity:1}
+.topbar .menu a:hover,.topbar .menu a.on,.topbar.solid .menu a:hover,.topbar.solid .menu a.on{background:var(--edge);color:var(--ink)}
+}
 .note{position:fixed;z-index:45;left:1rem;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;animation:noteIn .6s .8s cubic-bezier(.2,.7,.2,1) backwards;transition:opacity .3s,transform .3s,visibility 0s}
 .note.gone,.note.away{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(.6rem);transition:opacity .3s,transform .3s,visibility 0s .3s}
 .sheet{width:min(16.5rem,calc(100vw - 2rem));display:grid;grid-template-columns:1fr auto;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:10px;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(.6rem) scale(.97);transform-origin:0 100%;transition:opacity .25s,transform .3s,visibility 0s .3s}
@@ -172,8 +201,9 @@ footer{border-top:1px solid var(--edge);padding:1.75rem 0 4.5rem;color:var(--mut
 <body>
 <div class="topbar"><nav class="wrap bar2" aria-label="Page sections">
   <a class="logo" href="#top">Riokishan EA</a>
-  <div class="menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <button type="button" class="theme" id="theme" aria-label="Switch between light and dark theme">Theme</button>
+  <div class="menu" id="menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <button type="button" class="theme" id="theme" aria-label="Switch between light and dark theme" title="Switch theme" data-dark="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17" cy="7" r="5.5" fill="#000"/></mask><circle cx="12" cy="12" r="5" fill="currentColor" mask="url(#tm)"/><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g><g class="stars" fill="currentColor"><path d="M19 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 15.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></g></svg></button>
+  <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mi" aria-hidden="true"><i></i><i></i><b></b></span></button>
 </nav></div>
 
 <header class="hero" id="top">
@@ -380,9 +410,16 @@ footer{border-top:1px solid var(--edge);padding:1.75rem 0 4.5rem;color:var(--mut
   window.addEventListener("scroll", function () {
     var y = window.pageYOffset || 0;
     tb.classList.toggle("solid", y > 40);
-    tb.classList.toggle("hide", y > lastY && y > 240);
+    tb.classList.toggle("hide", y > lastY && y > 240 && !tb.classList.contains("menu-open"));
     lastY = y;
   }, { passive: true });
+  var bg = tb.querySelector(".burger");
+  function setMenu(o) { tb.classList.toggle("menu-open", o); bg.setAttribute("aria-expanded", o ? "true" : "false"); bg.setAttribute("aria-label", o ? "Close menu" : "Open menu"); }
+  bg.addEventListener("click", function () { setMenu(!tb.classList.contains("menu-open")); });
+  tb.querySelectorAll(".menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); } });
+  document.addEventListener("click", function (e) { if (!tb.contains(e.target)) { setMenu(false); } });
+  window.addEventListener("resize", function () { if (window.innerWidth > 736) { setMenu(false); } });
 
   var note = document.getElementById("note"), tab = note.querySelector(".tab"), pinned = false;
   function setOpen(o) { note.classList.toggle("open", o); tab.setAttribute("aria-expanded", o ? "true" : "false"); }
@@ -399,11 +436,11 @@ footer{border-top:1px solid var(--edge);padding:1.75rem 0 4.5rem;color:var(--mut
     new IntersectionObserver(function (es) { note.classList.toggle("away", es[0].isIntersecting); }).observe(document.querySelector("footer"));
   }
 
-  var root = document.documentElement;
-  document.getElementById("theme").addEventListener("click", function () {
-    var cur = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-  });
+  var root = document.documentElement, th = document.getElementById("theme"), mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function mode() { return root.getAttribute("data-theme") || (mq.matches ? "dark" : "light"); }
+  function sync() { th.setAttribute("data-dark", mode() === "dark" ? "true" : "false"); }
+  th.addEventListener("click", function () { root.setAttribute("data-theme", mode() === "dark" ? "light" : "dark"); sync(); });
+  sync();
 })();
 </script>
 </body>
